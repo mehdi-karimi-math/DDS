@@ -151,7 +151,8 @@ for r = 1:length(row_indices)
             results(it,[1:4,7,5:6]));
 
     else
-
+        
+        results(it,7) = NaN;
         DDS_status{it} = 'Infeasible';
 
         % Generate LaTeX row for infeasible problem
@@ -172,7 +173,8 @@ T5 = array2table(results(row_indices,:), 'VariableNames', ...
      'DDS Iterations', 'DDS Time (s)', 'Optimal Value'});
 
 % Add solver status column
-T5.('DDS Status') = DDS_status(row_indices(:));
+selected_status = DDS_status(row_indices);
+T5.('DDS Status') = selected_status(:);
 
 % Add original manuscript row numbers
 T5 = addvars(T5, row_indices(:), ...
